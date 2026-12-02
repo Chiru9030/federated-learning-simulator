@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: federated-sim-config
+  namespace: federated-sim
+data:
+  HOST: "0.0.0.0"
+  PORT: "8000"
+  DATA_DIR: "/app/data"
+  DEFAULT_NODES: "5"
+  DEFAULT_ROUNDS: "8"
+  RATE_LIMIT_RPM: "120"
+  LOG_LEVEL: "INFO"

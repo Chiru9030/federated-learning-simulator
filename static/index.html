@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federated Learning Simulator v1.0 | FedAvg + Differential Privacy</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">FL</div>
+        <div>
+          <div class="title-row">
+            <h1>Federated Learning Simulator</h1>
+            <span class="badge">FEDAVG + DP GAUSSIAN NOISE v1.0</span>
+          </div>
+          <p class="subtitle">Decentralized Edge Node SGD • Weighted Parameter Averaging • Raw Data Stays On-Device</p>
+        </div>
+      </div>
+
+      <div class="auth-bar">
+        <span id="authStatus" class="pill pill-locked">COORDINATOR LOCKED</span>
+        <input id="apiKeyInput" type="password" placeholder="Coordinator Key">
+        <button id="authBtn" type="button" class="btn btn-primary">Authenticate</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article class="kpi">
+        <span class="kpi-label">FEDERATED ROUNDS</span>
+        <strong id="kpiRounds" class="kpi-val accent-cyan">—</strong>
+        <span class="kpi-sub">Multi-Node Global Syncs</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">GLOBAL ACCURACY</span>
+        <strong id="kpiAcc" class="kpi-val accent-emerald">—</strong>
+        <span class="kpi-sub">Hold-Out Coordinator Eval</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">GLOBAL LOG LOSS</span>
+        <strong id="kpiLoss" class="kpi-val accent-amber">—</strong>
+        <span class="kpi-sub">Cross-Entropy Convergence</span>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">EDGE ISOLATION</span>
+        <strong class="kpi-val">Zero Raw Data</strong>
+        <span class="kpi-sub">Gradient + Bias Vectors Only</span>
+      </article>
+    </section>
+
+    <main>
+      <form id="simForm" class="card form-grid">
+        <div class="field">
+          <label for="numNodes">Participating Edge Nodes</label>
+          <input id="numNodes" type="number" min="2" max="16" value="6" required>
+        </div>
+        <div class="field">
+          <label for="numRounds">Communication Rounds</label>
+          <input id="numRounds" type="number" min="1" max="30" value="10" required>
+        </div>
+        <div class="field">
+          <label for="localEpochs">Local Epochs / Round</label>
+          <input id="localEpochs" type="number" min="1" max="8" value="3" required>
+        </div>
+        <div class="field">
+          <label for="dpNoise">DP Gaussian σ</label>
+          <input id="dpNoise" type="number" step="0.01" min="0" max="0.5" value="0.02" required>
+        </div>
+        <div class="field">
+          <button id="runSimBtn" type="submit" class="btn btn-primary">Run FedAvg Training</button>
+        </div>
+      </form>
+
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-head">
+            <h2>Global Accuracy (%) &amp; Loss Convergence</h2>
+            <span id="runBadge" class="pill">Ready</span>
+          </div>
+          <canvas id="curveCanvas" width="540" height="240" class="chart-canvas"></canvas>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <h2>Edge Node Shard Reports &amp; Run Archive</h2>
+            <button id="refreshBtn" type="button" class="btn btn-ghost">Refresh</button>
+          </div>
+          <div id="nodesList" class="empty-note">Authenticate and click Run FedAvg Training to inspect decentralized edge participation and convergence metrics.</div>
+        </article>
+      </div>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status"></div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
